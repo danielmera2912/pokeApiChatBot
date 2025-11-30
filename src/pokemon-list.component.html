@@ -1,0 +1,112 @@
+<div class="container">
+  <h1>🔴 PokéAPI - Lista de Pokémon 🔴</h1>
+  
+  <!-- Indicador de filtro activo -->
+  <div *ngIf="activeFilter" class="active-filter">
+    <span class="filter-badge">🎯 {{ activeFilter }}</span>
+    <button class="clear-filter-btn" (click)="clearFilters()">✕ Limpiar</button>
+  </div>
+  
+  <!-- Selector de elementos por página -->
+  <div class="pagination-settings">
+    <label>Mostrar: 
+      <select (change)="changeLimit(+$any($event.target).value)">
+        <option *ngFor="let opt of limitOptions" [value]="opt" [selected]="opt === limit">
+          {{ opt }} por página
+        </option>
+      </select>
+    </label>
+  </div>
+  
+  <!-- Controles de paginación mejorados -->
+  <div class="pagination-controls" *ngIf="totalPages > 1">
+    <!-- Primera página y anterior -->
+    <button [disabled]="currentPage === 1" (click)="goToPage(1)" title="Primera página">⏮️</button>
+    <button [disabled]="isPrevDisabled" (click)="previousPage()">⬅️</button>
+    
+    <!-- Números de página -->
+    <div class="page-numbers">
+      <span *ngIf="getVisiblePages()[0] > 1" class="ellipsis">...</span>
+      <button 
+        *ngFor="let page of getVisiblePages()" 
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      <span *ngIf="getVisiblePages()[getVisiblePages().length - 1] < totalPages" class="ellipsis">...</span>
+    </div>
+    
+    <!-- Siguiente y última página -->
+    <button [disabled]="isNextDisabled" (click)="nextPage()">➡️</button>
+    <button [disabled]="currentPage === totalPages" (click)="goToPage(totalPages)" title="Última página">⏭️</button>
+  </div>
+  
+  <!-- Info de página -->
+  <div class="page-info">
+    <span *ngIf="!activeFilter">Página {{ currentPage }} de {{ totalPages }} (Total: {{ totalPokemon }} Pokémon)</span>
+    <span *ngIf="activeFilter">Página {{ currentPage }} de {{ totalPages }} — Mostrando {{ pokemons.length }} de {{ totalPokemon }} Pokémon</span>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Cargando Pokémon...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div class="pokemon-grid">
+    <div *ngFor="let pokemon of pokemons" class="pokemon-card">
+      <div class="pokemon-name">{{ pokemon.name }}</div>
+      <div class="pokemon-id">{{ formatId(pokemon.id) }}</div>
+      
+      <div class="pokemon-images">
+        <img [src]="pokemon.frontImage" [alt]="pokemon.name + ' front'">
+        <img [src]="pokemon.backImage" [alt]="pokemon.name + ' back'">
+      </div>
+      
+      <div class="pokemon-types">
+        <span 
+          *ngFor="let type of pokemon.types" 
+          class="type-badge"
+          [ngClass]="getTypeClass(type)">
+          {{ translateType(type) }}
+        </span>
+      </div>
+      
+      <div class="pokemon-generation">
+        {{ pokemon.generation }}
+      </div>
+      
+      <div class="pokemon-description">
+        {{ pokemon.description }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles de paginación inferiores -->
+  <div class="pagination-controls bottom" *ngIf="totalPages > 1">
+    <button [disabled]="currentPage === 1" (click)="goToPage(1)" title="Primera página">⏮️</button>
+    <button [disabled]="isPrevDisabled" (click)="previousPage()">⬅️</button>
+    
+    <div class="page-numbers">
+      <span *ngIf="getVisiblePages()[0] > 1" class="ellipsis">...</span>
+      <button 
+        *ngFor="let page of getVisiblePages()" 
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      <span *ngIf="getVisiblePages()[getVisiblePages().length - 1] < totalPages" class="ellipsis">...</span>
+    </div>
+    
+    <button [disabled]="isNextDisabled" (click)="nextPage()">➡️</button>
+    <button [disabled]="currentPage === totalPages" (click)="goToPage(totalPages)" title="Última página">⏭️</button>
+  </div>
+
+  <!-- Info de página inferior -->
+  <div class="page-info bottom">
+    <span *ngIf="!activeFilter">Página {{ currentPage }} de {{ totalPages }}</span>
+    <span *ngIf="activeFilter">Página {{ currentPage }} de {{ totalPages }}</span>
+  </div>
+</div>

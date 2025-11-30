@@ -1,0 +1,63 @@
+<!-- Botón flotante para abrir el chat -->
+<button class="chat-toggle" (click)="toggleChat()" [class.open]="isOpen">
+  <span class="toggle-icon">{{ isOpen ? '✕' : '💬' }}</span>
+</button>
+
+<!-- Ventana del chat -->
+<div class="chat-container" [class.open]="isOpen">
+  <!-- Header del chat -->
+  <div class="chat-header">
+    <div class="header-info">
+      <div class="avatar">🔴</div>
+      <div class="header-text">
+        <span class="title">PokeAsistente</span>
+        <span class="subtitle">Centro Pokémon</span>
+      </div>
+    </div>
+    <div class="header-buttons">
+      <button class="header-btn help-btn" (click)="showHelp()" title="¿Qué puedo hacer?">?</button>
+      <button class="header-btn reset-btn" (click)="resetChat()" title="Reiniciar chat">↻</button>
+      <button class="header-btn close-btn" (click)="toggleChat()" title="Cerrar">✕</button>
+    </div>
+  </div>
+
+  <!-- Cuerpo del chat con mensajes -->
+  <div class="chat-body">
+    <div 
+      *ngFor="let message of messages" 
+      class="message"
+      [class.user-message]="message.isUser"
+      [class.bot-message]="!message.isUser">
+      <div class="message-content" [innerHTML]="message.content"></div>
+      <div class="message-time">
+        {{ message.timestamp | date:'HH:mm' }}
+      </div>
+    </div>
+
+    <!-- Indicador de carga -->
+    <div *ngIf="isLoading" class="message bot-message">
+      <div class="message-content loading">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input del chat -->
+  <div class="chat-footer">
+    <input 
+      type="text" 
+      [(ngModel)]="inputMessage"
+      (keypress)="handleKeyPress($event)"
+      placeholder="Escribe tu mensaje..."
+      [disabled]="isLoading"
+    />
+    <button 
+      class="send-btn" 
+      (click)="sendMessage()"
+      [disabled]="!inputMessage.trim() || isLoading">
+      Enviar ➤
+    </button>
+  </div>
+</div>

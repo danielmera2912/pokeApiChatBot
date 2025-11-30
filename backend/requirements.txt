@@ -1,0 +1,16 @@
+fastapi>=0.115.0
+uvicorn>=0.31.0
+langchain>=1.0.0
+langchain-google-genai>=2.0.0
+langgraph>=0.2.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+httpx>=0.27.0
+google-generativeai>=0.3.0
+
+# RAG - Búsqueda semántica
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Monitorización
+langfuse>=2.0.0
