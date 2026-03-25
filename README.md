@@ -2,6 +2,10 @@
 
 Aplicación Angular + FastAPI con un chatbot inteligente que usa **LangChain**, **Google Gemini** y **RAG** para explorar Pokémon mediante lenguaje natural.
 
+## 🎬 Demo
+
+[![Ver demostración en YouTube](https://img.youtube.com/vi/7WjrpbDd09s/maxresdefault.jpg)](https://www.youtube.com/watch?v=7WjrpbDd09s&t=5s)
+
 ## 🚀 Lanzamiento Rápido (día a día)
 
 Necesitas **2 terminales**:
